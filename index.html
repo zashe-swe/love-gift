@@ -1,1 +1,116 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Gift ❤️</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle, #401323, #10050c 75%);
+    font-family: Georgia, serif;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    padding: 25px;
+    z-index: 2;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 48px);
+    color: #ffb6cb;
+    text-shadow: 0 0 20px #ff477e;
+    margin-bottom: 12px;
+}
+
+p {
+    color: #f7cbd8;
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+video {
+    width: min(80vw, 450px);
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 25px;
+    filter: drop-shadow(0 0 25px #ff397b);
+}
+
+.footer {
+    margin-top: 20px;
+    color: #ff9fbd;
+    font-size: 14px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff6b9b;
+    animation: float 7s linear infinite;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.7; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>A Little Gift ❤️</h1>
+    <p>Something special, just for you</p>
+
+    <video autoplay loop muted playsinline controls>
+        <source src="love_heart.mp4" type="video/mp4">
+        Your browser does not support video.
+    </video>
+
+    <div class="footer">
+        Made with love ♡
+    </div>
+</div>
+
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
+
